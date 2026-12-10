@@ -6,6 +6,10 @@
                 <label for="description"> Create New Idea</label>
                 <div>
                     <textarea name="description" id="description" cols="30" rows="10" class="border w-full required"></textarea>
+                   <x-error name="description" />
+
+                  
+                  
                 </div>
                 <p class="mt-3 text-sm text-amber-950">Have an idea you want to save for later?</p>
             </div>

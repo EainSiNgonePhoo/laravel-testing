@@ -6,7 +6,9 @@
             <div class="mx-auto ">
                 <label for="description"> Edit Your Id </label>
                 <div>
-                    <textarea name="description" id="description" cols="30" rows="10" class="border w-full required">{{ $idea->description }}</textarea>
+                    <textarea name="description" id="description" cols="30" rows="10" class="border w-full required">
+                        {{ $idea->description }}</textarea>
+                        <x-forms.error name="description" />
                 </div>
             </div>
             <div class="justify-end">
