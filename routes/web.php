@@ -1,82 +1,59 @@
 <?php
-use App\Models\Idea;
 
-// use Illuminate\Support\Facades\DB;
+use App\Models\Idea;
 
 use Illuminate\Support\Facades\Route;
 
-
-
-// Route::view('/','welcome',[    'greeting' => 'hello  ',    'person' => request('person'),]);
-
-
-
-
-
-
 Route::get('/ideas', function () {
 
-// $ideas = DB::table('ideas')->get(); //database ထဲက data ယူ
-$ideas = Idea::all();
+    // $ideas = DB::table('ideas')->get(); //database ထဲက data ယူ
+    $ideas = Idea::all();
 
-
-   return view('ideas.index', [
-    'ideas' => $idea
-   ]);
+    return view('ideas.index', [
+        'ideas' => $ideas,
+    ]);
+    //ideas က  index.blade မှာရှိတဲ့ variable
 });
-//show
+
+// show
 Route::get('/ideas/{idea}', function (Idea $idea) {
-   
-    // $ideas = Idea::findOrFail($id);
-    // if(is_null($ideas)){
-    //     abort(404);
-    // }
-
-// $ideas = DB::table('ideas')->get(); //database ထဲက data ယူ
-
-   return view('ideas.show', [
-    'idea' => $idea
-    
-   ]);
-
+    return view('ideas.show', [
+        'idea' => $idea,
+    ]); //ideas က  show.blade မှာရှိတဲ့ variable
 });
-//edit
+
+// create
 Route::get('/ideas/{idea}/edit', function (Idea $idea) {
-   
-
-
-   return view('ideas.edit', [
-    'idea' => $idea
-   ]);
+    return view('ideas.edit', [
+        'idea' => $idea,
+    ]);
 
 });
 
+// update
+Route::patch('/ideas/{idea}', function (Idea $idea) {
+    $idea->update([
+        'description' => request('description'),
+    ]);
 
+    return redirect("/ideas/{$idea->id}");
 
-
-
-
-
-
+});
+// store
 Route::post('/ideas', function () {
-// dd(request());
-// $idea = request('test'); //test->id or name of textarea
-
-Idea::create([
-    'description' => request('idea'),
-    'state' => 'pending',
-]);
-
-// session()->push('ideas', $idea);
-
-return redirect('/');
- 
-});
-// temporary
-Route::get('/delete-ideas', function () {
-//    $ideas = session()->forget('ideas');
-Idea::truncate();
-    return redirect('/');
+    // dd(request());
+    // $idea = request('test'); //test->id or name of textarea
+    Idea::create([
+        'description' => request('description'),
+        'state' => 'pending',
+    ]);
+    return redirect('/ideas');
 });
 
+// destroy
+Route::delete('/ideas/{idea}', function (Idea $idea) {
+    $idea -> delete();
+
+    return redirect('/ideas');
+});
 
