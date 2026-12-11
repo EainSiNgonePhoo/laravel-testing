@@ -18,7 +18,7 @@
 </head>
 
 <body>
-    <div class="mt-30">
+    <div class="mt-3">
         <x-nav />
     </div>
 
