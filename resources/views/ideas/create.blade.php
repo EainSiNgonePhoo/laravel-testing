@@ -5,11 +5,13 @@
             <div class="mx-auto ">
                 <label for="description"> Create New Idea</label>
                 <div>
-                    <textarea name="description" id="description" cols="30" rows="10" class="border w-full required"></textarea>
-                   <x-error name="description" />
+                    <textarea name="description" id="description" cols="30" rows="10"
+                        class="textarea w-full @error('description') textarea-error @enderror">
+                </textarea>
+                    <x-forms.error name="description" />
 
-                  
-                  
+
+
                 </div>
                 <p class="mt-3 text-sm text-amber-950">Have an idea you want to save for later?</p>
             </div>
@@ -25,7 +27,7 @@
             </div>
         </form>
 
-       
+
     </div>
 
 
