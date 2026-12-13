@@ -14,10 +14,11 @@
 
             <label class="label">Email</label>
             <input type="email" name="email" class="input" placeholder="Your Email" required />
+            <x-forms.error name="email" />
 
             <label class="label">Password</label>
             <input type="password" name="password" class="input" placeholder="Password" required />
-
+            <x-forms.error name="password" />
             <button type="submit" class="btn btn-neutral mt-4">
                 Login
             </button>

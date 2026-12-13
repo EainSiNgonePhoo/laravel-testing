@@ -6,7 +6,7 @@
                 <h2>Your ideas</h2>
                 <ul class="mt-6 grid grid-cols-2 gap-x-6 gap-y-4 ">
                     @foreach ($ideas as $idea)
-                        <x-idea-card href="/ideas/{{ $idea->id }}"> 
+                        <x-idea-card href="/ideas/{{ $idea->id }}">
 
                             {{ $idea->description }}
                         </x-idea-card>
@@ -14,9 +14,11 @@
                 </ul>
             </div>
         @else
-            <p>NO Idea yet. <a href="/ideas/create" class="underline">Create a new one</a></p>
+            <p>NO Idea yet.</p>
         @endif
 
+        <p class="mt-6"> <a href="/ideas/create" class="underline">Create a new one</a>
+        </p>
     </div>
 
 

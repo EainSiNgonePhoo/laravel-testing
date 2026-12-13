@@ -5,7 +5,7 @@ namespace App\Http\Controllers\Auth;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\Password;
+
 
 class SessionController extends Controller
 {
@@ -33,12 +33,17 @@ class SessionController extends Controller
         // validate
             $validated = $request->validate([
                 'email' => ['required', 'string', 'email', 'max:255'],
-                'password' => ['required', 'string', Password::default()],
+                'password' => ['required', 'string'],
             ]);
+
         //attempt login in
+
         if(Auth::attempt($validated)){
-            return redirect('/ideas');
-        } return back()->withErrors([
+
+           $request->session()->regenerate();
+           return redirect('/ideas');
+        } 
+        return back()->withErrors([
             'email' => 'the provided credentials do not match our records'
 
         ],);
