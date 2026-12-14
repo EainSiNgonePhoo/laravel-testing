@@ -4,7 +4,9 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\IdeaRequest;
 use App\Models\Idea;
+use App\Models\User;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Gate;
 
 class IdeaController extends Controller
 {
@@ -24,6 +26,8 @@ class IdeaController extends Controller
      */
     public function create()
     {
+        Gate::authorize('create', Idea::class);
+
         return view('ideas.create');
     }
 
@@ -32,10 +36,13 @@ class IdeaController extends Controller
      */
     public function store(IdeaRequest $request)
     {
-        Auth::user()->ideas()->create([
+        /** @var User $user */
+        $user = Auth::user();
+
+        $user->ideas()->create([
             'description' => request('description'),
             'state' => 'pending',
-           
+
         ]);
 
         return redirect('/ideas');
@@ -46,6 +53,8 @@ class IdeaController extends Controller
      */
     public function show(Idea $idea)
     {
+        Gate::authorize('update', $idea);
+
         return view('ideas.show', [
             'idea' => $idea,
         ]); // ideas က  show.blade မှာရှိတဲ့ variable
@@ -56,6 +65,7 @@ class IdeaController extends Controller
      */
     public function edit(Idea $idea)
     {
+        Gate::authorize('update', $idea);
         return view('ideas.edit', [
             'idea' => $idea,
         ]);
@@ -66,7 +76,11 @@ class IdeaController extends Controller
      */
     public function update(IdeaRequest $request, Idea $idea)
     {
-       
+        Gate::authorize('update', $idea);
+        $idea->update([
+            'description' => request('description'),
+        ]);
+
         return redirect("/ideas/{$idea->id}");
     }
 
@@ -75,6 +89,7 @@ class IdeaController extends Controller
      */
     public function destroy(Idea $idea)
     {
+         Gate::authorize('update', $idea);
         $idea->delete();
 
         return redirect('/ideas');

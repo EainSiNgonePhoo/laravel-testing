@@ -11,10 +11,8 @@ use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 
 /**
-    
-     * @property-read Collection<int, \App\Models\Idea> $ideas $name
-     */
-
+ * @property-read Collection<int, Idea> $ideas $name
+ */
 #[Fillable(['name', 'email', 'password'])]
 #[Hidden(['password', 'remember_token'])]
 class User extends Authenticatable
@@ -34,8 +32,14 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
-    public function ideas(): HasMany //HasMany return type
+
+    public function ideas(): HasMany // HasMany return type
     {
         return $this->hasMany(Idea::class);
+    }
+
+    public function isAdmin(): bool
+    {
+        return $this->id === 3; // onlhy eainsi is admin
     }
 }

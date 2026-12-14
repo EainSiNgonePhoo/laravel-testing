@@ -3,6 +3,7 @@
 use App\Http\Controllers\Auth\RegisterUserController;
 use App\Http\Controllers\Auth\SessionController;
 use App\Http\Controllers\IdeaController;
+use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Route;
 
 
@@ -26,3 +27,7 @@ Route::middleware('guest')->group(function (){
 });
 
 
+// Route::get('/admin', function (){
+//     Gate::authorize('view-admin');
+//     return 'Private Admin only area';
+// });

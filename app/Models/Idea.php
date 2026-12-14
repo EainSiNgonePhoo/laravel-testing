@@ -8,7 +8,8 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 class Idea extends Model
 {
     protected $guarded = [];
-    public function user(): BelongsTo //belongto return type
+
+    public function user(): BelongsTo // belongto return type
     {
         return $this->belongsTo(User::class);
     }

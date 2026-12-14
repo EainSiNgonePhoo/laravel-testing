@@ -1,0 +1,28 @@
+<?php
+
+namespace App\Policies;
+
+use App\Models\Idea;
+use App\Models\User;
+
+class IdeaPolicy
+{
+    /**
+     * Determine whether the user can view the model.
+     */
+    public function update(User $user, Idea $idea): bool
+    {
+        return $user->is($idea->user); // ideaထဲကid နဲ user id တူရမယ်
+    }
+
+    public function view(User $user, Idea $idea): bool
+    {
+        return $user->is($idea->user); // ideaထဲကid နဲ user id တူရမယ်
+    }
+    public function create(User $user, Idea $idea): bool
+    {
+        return $user->is($idea->user); // ideaထဲကid နဲ user id တူရမယ်
+    }
+
+
+}
