@@ -40,6 +40,6 @@ class User extends Authenticatable
 
     public function isAdmin(): bool
     {
-        return $this->id === 3; // onlhy eainsi is admin
+        return $this->id === 1; // onlhy eainsi is admin
     }
 }

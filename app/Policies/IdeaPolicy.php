@@ -19,9 +19,9 @@ class IdeaPolicy
     {
         return $user->is($idea->user); // ideaထဲကid နဲ user id တူရမယ်
     }
-    public function create(User $user, Idea $idea): bool
+    public function create(User $user): bool
     {
-        return $user->is($idea->user); // ideaထဲကid နဲ user id တူရမယ်
+        return true; // ideaထဲကid နဲ user id တူရမယ်
     }
 
 
