@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Http\Requests\IdeaRequest;
 use App\Models\Idea;
 use App\Models\User;
+use App\Notifications\IdeaPublished;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Gate;
 
@@ -38,12 +39,14 @@ class IdeaController extends Controller
     {
         /** @var User $user */
         $user = Auth::user();
-
-        $user->ideas()->create([
+        $idea = $user->ideas()->create([
             'description' => request('description'),
             'state' => 'pending',
 
         ]);
+
+        //notify the user
+        $user->notify(new IdeaPublished($idea));
 
         return redirect('/ideas');
     }

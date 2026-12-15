@@ -1,10 +1,10 @@
 <x-layout>
-    <div class="mx-auto max-w-[1500px] w-100">
+    <div class="mx-auto max-w-[1500px] w-200">
 
         @if ($ideas->count())
             <div class="mt-6 text-blue ">
                 <h2>Your ideas</h2>
-                <ul class="mt-6 grid grid-cols-2 gap-x-6 gap-y-4 ">
+                <ul class="grid grid-cols-2 space-x-3 space-y-3">
                     @foreach ($ideas as $idea)
                         <x-idea-card href="/ideas/{{ $idea->id }}">
 
