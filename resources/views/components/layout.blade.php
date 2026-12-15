@@ -19,7 +19,7 @@
         <x-nav />
     </div>
 
-    <main class="border mx-auto max-w-5xl w-full justify-center mt-6">
+    <main class=" mx-auto max-w-5xl w-full justify-center mt-6">
         {{ $slot }}
     </main>
 
