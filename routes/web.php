@@ -7,6 +7,10 @@ use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Route;
 
 
+Route::get('/', function () {
+    return 'Home marking page';
+});
+
 
 Route::middleware('auth')->group(function (){
     Route::get('/ideas', [IdeaController::class, 'index']);
