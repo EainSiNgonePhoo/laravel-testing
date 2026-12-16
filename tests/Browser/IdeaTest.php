@@ -7,8 +7,9 @@ it('show all ideas', function () {
     // and i have one idea in the db
     $user->ideas()->create([
         'description' =>'Build a thing',
-        'state' => 'pending',
+       
     ]);
+    
     //when i visit /idea
     visit('/ideas')
         ->assertSee('Build a thing');
