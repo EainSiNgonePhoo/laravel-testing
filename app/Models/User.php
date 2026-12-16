@@ -33,6 +33,9 @@ class User extends Authenticatable
         ];
     }
 
+    /**
+     * @return HasMany<Idea, $this>
+     */
     public function ideas(): HasMany // HasMany return type
     {
         return $this->hasMany(Idea::class);

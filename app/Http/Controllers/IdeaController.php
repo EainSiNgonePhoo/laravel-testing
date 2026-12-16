@@ -36,7 +36,6 @@ class IdeaController extends Controller
      */
     public function store(IdeaRequest $request)
     {
-        /** @var User $user */
         $idea = Auth::user()->ideas()->create([
             'description' => request('description'),
             'state' => 'pending',

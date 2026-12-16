@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Providers;
 
 use App\Models\User;
@@ -22,9 +24,8 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        Gate::define('view-admin', function (User $user)
-        {
+        Gate::define('view-admin', function (User $user) {
             return $user->isAdmin() ? Response::allow() : Response::denyAsNotFound();
-    });
-}
+        });
+    }
 }

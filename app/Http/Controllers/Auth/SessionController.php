@@ -6,13 +6,12 @@ use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
-
 class SessionController extends Controller
 {
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(): void
     {
         //
     }
@@ -31,29 +30,31 @@ class SessionController extends Controller
     public function store(Request $request)
     {
         // validate
-            $validated = $request->validate([
-                'email' => ['required', 'string', 'email', 'max:255'],
-                'password' => ['required', 'string'],
-            ]);
+        $validated = $request->validate([
+            'email' => ['required', 'string', 'email', 'max:255'],
+            'password' => ['required', 'string'],
+        ]);
 
-        //attempt login in
+        // attempt login in
 
-        if(Auth::attempt($validated)){
+        if (Auth::attempt($validated)) {
 
-           $request->session()->regenerate();
-           return redirect('/ideas');
-        } 
+            $request->session()->regenerate();
+
+            return redirect('/ideas');
+        }
+
         return back()->withErrors([
-            'email' => 'the provided credentials do not match our records'
+            'email' => 'the provided credentials do not match our records',
 
-        ],);
-        //redirect
+        ], );
+        // redirect
     }
 
     /**
      * Display the specified resource.
      */
-    public function show(string $id)
+    public function show(string $id): void
     {
         //
     }
@@ -61,7 +62,7 @@ class SessionController extends Controller
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(string $id)
+    public function edit(string $id): void
     {
         //
     }
@@ -69,7 +70,7 @@ class SessionController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, string $id)
+    public function update(Request $request, string $id): void
     {
         //
     }
@@ -80,6 +81,7 @@ class SessionController extends Controller
     public function destroy()
     {
         Auth::logout();
+
         return redirect('/ideas');
     }
 }

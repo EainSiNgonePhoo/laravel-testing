@@ -1,19 +1,20 @@
 <?php
 
 use App\Models\User;
+
 it('show all ideas', function () {
-    //given I'm signed in 
+    // given I'm signed in
     $this->actingAs($user = User::factory()->create());
     // and i have one idea in the db
     $user->ideas()->create([
-        'description' =>'Build a thing',
-       
+        'description' => 'Build a thing',
+
     ]);
-    
-    //when i visit /idea
+
+    // when i visit /idea
     visit('/ideas')
         ->assertSee('Build a thing');
-    //i should see my own idea
+    // i should see my own idea
 
 });
 
