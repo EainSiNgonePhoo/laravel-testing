@@ -21,7 +21,7 @@
             <label class="label">Password</label>
             <input type="password" name="password" class="input" placeholder="Password" required />
 
-            <button type="submit" class="btn btn-neutral mt-4">
+            <button type="submit" class="btn btn-neutral mt-4" data-test="register-button">
                 Register
             </button>
         </fieldset>

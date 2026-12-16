@@ -9,6 +9,10 @@ class Idea extends Model
 {
     protected $guarded = [];
 
+    protected $attributes = [
+        'state' => 'pending', 
+    ];
+
     public function user(): BelongsTo // belongto return type
     {
         return $this->belongsTo(User::class);

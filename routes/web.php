@@ -8,7 +8,7 @@ use Illuminate\Support\Facades\Route;
 
 
 Route::get('/', function () {
-    return 'Home marking page';
+    return 'Welcome to the home page';
 });
 
 
